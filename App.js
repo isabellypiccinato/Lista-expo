@@ -1,5 +1,5 @@
 
-import { StyleSheet, Text, View, FlatList } from 'react-native';
+import { StyleSheet, Text, View, FlatList, TouchableOpacity } from 'react-native';
 
 export default function App() {
 
@@ -22,6 +22,8 @@ export default function App() {
       
 
       />
+<TouchableOpacity style ={styles.btnAdicionar}><Text>Adicionar Tarefa</Text></TouchableOpacity>
+
     </View>
   );
 }
@@ -42,6 +44,14 @@ const styles = StyleSheet.create({
     backgroundColor: 'white',
     borderRadius:5
   },
-
+  btnAdicionar:{
+    width:"90%",
+    backgroundColor:"pink",
+    margin:15,
+    height:40,
+    borderRadius:5,
+    justifyContent:'center',
+    alignItems:'center'
+  }
   
 });
