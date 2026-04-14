@@ -5,21 +5,27 @@ import { useState } from 'react';
 
 export default function App() {
 
+  const[task,setTask] = useState("");
+
   const [tarefas,setTarefas] = useState([
     {id:"1",titulo:"Aprender Git"},
     {id:"2",titulo:"Aprender fazer commit"},
     {id:"3",titulo:"Aprender utilizar o GitHub"},
-    {id:"4",titulo:"Criar um novo commit"},
+    
   ])
 
-  const[novaTarefa,setnovaTarefa] = useState('');
+  
 
-  function addTarefa(){
+  function addTarefas(){
 
-    const task = [{
+    const novaTarefa = {
       id: String(Date.now()),
-      titulo : novaTarefa
-    }]
+      titulo : task
+    };
+
+    setTarefas([...tarefas,novaTarefa]);
+    setTask("")
+   
   }
  
   return (
@@ -35,14 +41,14 @@ export default function App() {
 
       <TextInput
       style={styles.input}
-      value={novaTarefa}
-      onChangeText={ (texto)=> setnovaTarefa(texto) }
+      value={task}
+      onChangeText={ (texto)=> setTask(texto) }
       placeholder="Digite uma tarefa"
       textAlign='center'
       />
 
      
-<TouchableOpacity style ={styles.btnAdicionar}><Text>Adicionar Tarefa</Text></TouchableOpacity>
+<TouchableOpacity onPress={addTarefas} style ={styles.btnAdicionar}><Text>Adicionar Tarefa</Text></TouchableOpacity>
 
     </View>
   );
